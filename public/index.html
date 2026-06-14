@@ -80,10 +80,17 @@ function onYouTubeIframeAPIReady() {
     events: {
       onReady: () => {
         ytPlayer.setVolume(70);
-        ytPlayer.playVideo();
+        // Ne pas jouer ici — on attend le clic utilisateur
       }
     }
   });
+}
+
+function playMusic() {
+  if (ytPlayer && typeof ytPlayer.playVideo === 'function') {
+    ytPlayer.seekTo(YT_START, true);
+    ytPlayer.playVideo();
+  }
 }
 
 // ── Écran 1 ──────────────────────────────────────────────────────────
@@ -108,6 +115,7 @@ let gi=setInterval(()=>{
 
 function decrypt(){
   clearInterval(gi);
+  playMusic();
   document.getElementById('s1').style.display='none';
   document.getElementById('s2').style.display='block';
   setTimeout(startHeart, 60);
